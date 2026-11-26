@@ -23,6 +23,15 @@ import {
   verifyCsrfToken
 } from '../middlewares/csrf.middleware.js';
 
+import {
+  showVariantList,
+  showCreateVariant,
+  saveNewVariant,
+  showEditVariant,
+  saveEditedVariant,
+  changeVariantStatus
+} from '../controllers/admin-variant.controller.js';
+
 const router = express.Router();
 
 import {
@@ -159,6 +168,50 @@ router.post(
   verifyCsrfToken,
   changeProductStatus
 );
+
+// ==========================================
+// BÀI 12 - QT05 QUẢN LÝ BIẾN THỂ
+// ==========================================
+
+// 1. Danh sách biến thể
+router.get(
+  '/bien-the',
+  showVariantList
+);
+
+// 2. Trang thêm biến thể
+router.get(
+  '/bien-the/them',
+  showCreateVariant
+);
+
+// 3. Lưu biến thể mới
+router.post(
+  '/bien-the/them',
+  verifyCsrfToken,
+  saveNewVariant
+);
+
+// 4. Trang sửa biến thể
+router.get(
+  '/bien-the/:id/sua',
+  showEditVariant
+);
+
+// 5. Lưu biến thể chỉnh sửa
+router.post(
+  '/bien-the/:id/sua',
+  verifyCsrfToken,
+  saveEditedVariant
+);
+
+// 6. Ẩn hoặc hiển thị biến thể
+router.post(
+  '/bien-the/:id/trang-thai',
+  verifyCsrfToken,
+  changeVariantStatus
+);
+
 
 export default router;
 // 7. Xóa thương hiệu

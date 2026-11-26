@@ -1,0 +1,298 @@
+
+<%- include('../../partials/header') %>
+
+<main class="container-fluid">
+
+  <div class="row">
+
+    <!-- MENU QUẢN TRỊ -->
+    <div class="col-12 col-lg-3 col-xl-2 p-0">
+      <%- include('../sidebar') %>
+    </div>
+
+    <section class="col-12 col-lg-9 col-xl-10 p-4">
+
+      <div class="d-flex flex-wrap
+        justify-content-between align-items-center
+        gap-3 mb-4">
+
+        <h1 class="fw-bold mb-0">
+          QUẢN LÝ BIẾN THỂ
+        </h1>
+
+        <a
+          href="/admin/bien-the/them<%= selectedProductId
+            ? '?san_pham=' + selectedProductId : '' %>"
+          class="btn btn-dark"
+        >
+          + Thêm biến thể
+        </a>
+
+      </div>
+
+      <!-- THÔNG BÁO -->
+      <% if (message) { %>
+        <div class="alert alert-success">
+          <%= message %>
+        </div>
+      <% } %>
+
+      <!-- LỌC THEO SẢN PHẨM -->
+      <form
+        action="/admin/bien-the"
+        method="GET"
+        class="card card-body mb-4"
+      >
+
+        <label for="productFilter"
+          class="form-label fw-bold">
+          Chọn sản phẩm
+        </label>
+
+        <div class="input-group">
+
+          <select
+            id="productFilter"
+            name="san_pham"
+            class="form-select"
+          >
+
+            <option value="">
+              Tất cả sản phẩm
+            </option>
+
+            <% products.forEach(product => { %>
+
+              <option
+                value="<%= product.id %>"
+                <%= Number(product.id) === selectedProductId
+                  ? 'selected' : '' %>
+              >
+
+                <%= product.product_code %>
+                -
+                <%= product.name %>
+
+              </option>
+
+            <% }) %>
+
+          </select>
+
+          <button type="submit" class="btn btn-dark">
+            Lọc
+          </button>
+
+          <a
+            href="/admin/bien-the"
+            class="btn btn-outline-secondary"
+          >
+            Xem tất cả
+          </a>
+
+        </div>
+
+      </form>
+
+      <p class="text-muted">
+        Tổng số:
+        <strong><%= variants.length %></strong>
+        biến thể.
+      </p>
+
+      <!-- BẢNG DANH SÁCH -->
+      <div class="card shadow-sm">
+
+        <div class="table-responsive">
+
+          <table class="table table-hover
+            align-middle mb-0">
+
+            <thead class="table-dark">
+              <tr>
+                <th>SKU</th>
+                <th>Sản phẩm</th>
+                <th>Size</th>
+                <th>Màu sắc</th>
+                <th>Giá bán</th>
+                <th>Tồn kho</th>
+                <th>Đang giữ</th>
+                <th>Có thể bán</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <% if (variants.length === 0) { %>
+
+                <tr>
+                  <td colspan="10"
+                    class="text-center py-4">
+                    Chưa có biến thể sản phẩm.
+                  </td>
+                </tr>
+
+              <% } %>
+
+              <% variants.forEach(variant => { %>
+
+                <tr>
+
+                  <td class="fw-bold">
+                    <%= variant.sku %>
+                  </td>
+
+                  <td>
+                    <%= variant.product_name %>
+                  </td>
+
+                  <td>
+                    <%= variant.size %>
+                  </td>
+
+                  <td>
+                    <%= variant.color %>
+                  </td>
+
+                  <!-- GIÁ BÁN -->
+                  <td class="text-nowrap">
+
+                    <strong class="text-danger">
+                      <%= Number(variant.price)
+                        .toLocaleString('vi-VN') %>đ
+                    </strong>
+
+                    <small class="d-block text-muted">
+                      <%= variant.variant_price === null
+                        ? 'Giá cơ bản'
+                        : 'Giá riêng' %>
+                    </small>
+
+                  </td>
+
+                  <td>
+                    <%= variant.stock %>
+                  </td>
+
+                  <td>
+                    <%= variant.reserved_stock %>
+                  </td>
+
+                  <td>
+
+                    <% if (Number(variant.available_stock) > 0) { %>
+
+                      <span class="text-success fw-bold">
+                        <%= variant.available_stock %>
+                      </span>
+
+                    <% } else { %>
+
+                      <span class="text-danger">
+                        Hết hàng
+                      </span>
+
+                    <% } %>
+
+                  </td>
+
+                  <!-- TRẠNG THÁI -->
+                  <td>
+
+                    <% if (Number(variant.is_active) === 1) { %>
+
+                      <span class="badge bg-success">
+                        Bật bán
+                      </span>
+
+                    <% } else { %>
+
+                      <span class="badge bg-secondary">
+                        Ngừng bán
+                      </span>
+
+                    <% } %>
+
+                  </td>
+
+                  <!-- THAO TÁC -->
+                  <td>
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                      <a
+                        href="/admin/bien-the/<%= variant.id %>/sua"
+                        class="btn btn-outline-primary btn-sm"
+                      >
+                        Sửa
+                      </a>
+
+                      <form
+                        method="POST"
+                        action="/admin/bien-the/<%= variant.id %>/trang-thai"
+                        onsubmit="return confirm('Bạn có chắc muốn thay đổi trạng thái biến thể?')"
+                      >
+
+                        <input
+                          type="hidden"
+                          name="_csrf"
+                          value="<%= csrfToken %>"
+                        >
+
+                        <input
+                          type="hidden"
+                          name="status"
+                          value="<%= Number(variant.is_active) === 1 ? 0 : 1 %>"
+                        >
+
+                        <% if (Number(variant.is_active) === 1) { %>
+
+                          <button type="submit"
+                            class="btn btn-outline-danger btn-sm">
+                            Ẩn
+                          </button>
+
+                        <% } else { %>
+
+                          <button type="submit"
+                            class="btn btn-outline-success btn-sm">
+                            Hiện
+                          </button>
+
+                        <% } %>
+
+                      </form>
+
+                    </div>
+
+                  </td>
+
+                </tr>
+
+              <% }) %>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+      <div class="alert alert-info mt-4">
+        Tồn kho có thể bán được tính bằng
+        tồn kho thực tế trừ số lượng đang giữ.
+
+        Biến thể mới có tồn kho bằng 0.
+        Việc nhập kho được thực hiện riêng.
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<%- include('../../partials/footer') %>

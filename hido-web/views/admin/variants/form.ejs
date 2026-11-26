@@ -1,0 +1,290 @@
+
+<%- include('../../partials/header') %>
+
+<main class="container-fluid">
+
+  <div class="row">
+
+    <!-- MENU QUẢN TRỊ -->
+    <div class="col-12 col-lg-3 col-xl-2 p-0">
+      <%- include('../sidebar') %>
+    </div>
+
+    <section class="col-12 col-lg-9 col-xl-10 p-4">
+
+      <h1 class="fw-bold mb-4">
+
+        <%= mode === 'create'
+          ? 'THÊM BIẾN THỂ'
+          : 'CHỈNH SỬA BIẾN THỂ' %>
+
+      </h1>
+
+      <% if (error) { %>
+
+        <div class="alert alert-danger">
+          <%= error %>
+        </div>
+
+      <% } %>
+
+      <div class="card shadow-sm"
+        style="max-width: 900px;">
+
+        <div class="card-body p-4">
+
+          <form
+            method="POST"
+            action="<%= mode === 'create'
+              ? '/admin/bien-the/them'
+              : '/admin/bien-the/' + variant.id + '/sua' %>"
+          >
+
+            <input
+              type="hidden"
+              name="_csrf"
+              value="<%= csrfToken %>"
+            >
+
+            <div class="row g-3">
+
+              <!-- SẢN PHẨM -->
+              <div class="col-12">
+
+                <label for="productId"
+                  class="form-label fw-bold">
+                  Sản phẩm *
+                </label>
+
+                <select
+                  id="productId"
+                  name="product_id"
+                  class="form-select"
+                  <%= mode === 'edit' ? 'disabled' : '' %>
+                  required
+                >
+
+                  <option value="">
+                    -- Chọn sản phẩm --
+                  </option>
+
+                  <% products.forEach(product => { %>
+
+                    <option
+                      value="<%= product.id %>"
+                      <%= Number(product.id) ===
+                        Number(variant.product_id)
+                        ? 'selected' : '' %>
+                    >
+
+                      <%= product.product_code %>
+                      -
+                      <%= product.name %>
+                      -
+                      <%= Number(product.base_price)
+                        .toLocaleString('vi-VN') %>đ
+
+                    </option>
+
+                  <% }) %>
+
+                </select>
+
+                <% if (mode === 'edit') { %>
+
+                  <small class="text-muted">
+                    Không thể chuyển biến thể sang
+                    sản phẩm khác.
+                  </small>
+
+                <% } %>
+
+              </div>
+
+              <!-- MÃ SKU -->
+              <div class="col-12">
+
+                <label for="sku"
+                  class="form-label fw-bold">
+                  Mã SKU *
+                </label>
+
+                <input
+                  type="text"
+                  id="sku"
+                  name="sku"
+                  class="form-control"
+                  value="<%= variant.sku %>"
+                  placeholder="Ví dụ: AO004-M-DO"
+                  maxlength="80"
+                  required
+                >
+
+                <small class="text-muted">
+                  Mỗi biến thể phải có mã SKU duy nhất.
+                </small>
+
+              </div>
+
+              <!-- KÍCH THƯỚC -->
+              <div class="col-md-6">
+
+                <label for="size"
+                  class="form-label fw-bold">
+                  Kích thước *
+                </label>
+
+                <input
+                  type="text"
+                  id="size"
+                  name="size"
+                  class="form-control"
+                  value="<%= variant.size %>"
+                  placeholder="S, M, L, XL, 39, 40..."
+                  maxlength="30"
+                  required
+                >
+
+              </div>
+
+              <!-- MÀU SẮC -->
+              <div class="col-md-6">
+
+                <label for="color"
+                  class="form-label fw-bold">
+                  Màu sắc *
+                </label>
+
+                <input
+                  type="text"
+                  id="color"
+                  name="color"
+                  class="form-control"
+                  value="<%= variant.color %>"
+                  placeholder="Đỏ, Trắng, Đen..."
+                  maxlength="60"
+                  required
+                >
+
+              </div>
+
+              <!-- GIÁ BIẾN THỂ -->
+              <div class="col-md-6">
+
+                <label for="variantPrice"
+                  class="form-label fw-bold">
+                  Giá riêng của biến thể (VNĐ)
+                </label>
+
+                <input
+                  type="number"
+                  id="variantPrice"
+                  name="variant_price"
+                  class="form-control"
+                  min="0"
+                  max="999999999999"
+                  step="1"
+                  value="<%= String(variant.variant_price ?? '').replace(/\.0+$/, '') %>"
+                  placeholder="Để trống nếu dùng giá cơ bản"
+                >
+
+                <small class="text-muted">
+                  Không nhập giá riêng thì hệ thống
+                  sử dụng giá cơ bản của sản phẩm.
+                </small>
+
+              </div>
+
+              <!-- TRẠNG THÁI -->
+              <div class="col-md-6">
+
+                <label for="status"
+                  class="form-label fw-bold">
+                  Trạng thái *
+                </label>
+
+                <select
+                  id="status"
+                  name="is_active"
+                  class="form-select"
+                  required
+                >
+
+                  <option
+                    value="1"
+                    <%= String(variant.is_active) === '1'
+                      ? 'selected' : '' %>
+                  >
+                    Bật bán
+                  </option>
+
+                  <option
+                    value="0"
+                    <%= String(variant.is_active) === '0'
+                      ? 'selected' : '' %>
+                  >
+                    Ngừng bán
+                  </option>
+
+                </select>
+
+              </div>
+
+            </div>
+
+            <hr>
+
+            <div class="alert alert-info">
+
+              <% if (mode === 'create') { %>
+
+                Biến thể mới có số lượng tồn kho
+                và số lượng giữ hàng bằng 0.
+
+              <% } else { %>
+
+                Chỉnh sửa biến thể không làm thay đổi
+                tồn kho hoặc số lượng đang giữ hàng.
+
+              <% } %>
+
+            </div>
+
+            <!-- NÚT LƯU -->
+            <div class="d-flex gap-2">
+
+              <button
+                type="submit"
+                class="btn btn-dark"
+              >
+
+                <%= mode === 'create'
+                  ? 'Thêm biến thể'
+                  : 'Lưu thay đổi' %>
+
+              </button>
+
+              <a
+                href="/admin/bien-the<%= variant.product_id
+                  ? '?san_pham=' + encodeURIComponent(variant.product_id)
+                  : '' %>"
+                class="btn btn-outline-secondary"
+              >
+                Quay lại
+              </a>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<%- include('../../partials/footer') %>
