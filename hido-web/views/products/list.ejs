@@ -1,0 +1,447 @@
+
+<%- include('../partials/header') %>
+
+<main class="container py-5">
+
+  <h1 class="fw-bold mb-4">
+    DANH SÁCH SẢN PHẨM
+  </h1>
+
+  <form action="/san-pham" method="GET">
+
+    <!-- THANH TÌM KIẾM -->
+
+    <div class="input-group mb-4">
+
+      <input
+        type="search"
+        name="tu_khoa"
+        class="form-control"
+        placeholder="Nhập tên hoặc mã sản phẩm..."
+        maxlength="200"
+        value="<%= filters.keyword %>"
+      >
+
+      <button type="submit" class="btn btn-dark">
+        Tìm kiếm
+      </button>
+
+    </div>
+
+    <div class="row g-4">
+
+      <!-- BỘ LỌC BÊN TRÁI -->
+
+      <aside class="col-12 col-lg-3">
+
+        <div class="card filter-card">
+
+          <div class="card-header bg-dark text-white">
+            BỘ LỌC SẢN PHẨM
+          </div>
+
+          <div class="card-body">
+
+            <!-- Danh mục -->
+
+            <div class="mb-3">
+
+              <label class="form-label fw-bold" for="category">
+                Danh mục
+              </label>
+
+              <select id="category" name="danh_muc"
+                class="form-select">
+
+                <option value="">Tất cả danh mục</option>
+
+                <% categories.forEach(c => { %>
+
+                  <option value="<%= c.id %>"
+                    <%= Number(c.id) === filters.categoryId
+                      ? 'selected' : '' %>>
+
+                    <%= c.name %>
+
+                  </option>
+
+                <% }) %>
+
+              </select>
+
+            </div>
+
+            <!-- Thương hiệu -->
+
+            <div class="mb-3">
+
+              <label class="form-label fw-bold" for="brand">
+                Thương hiệu
+              </label>
+
+              <select id="brand" name="thuong_hieu"
+                class="form-select">
+
+                <option value="">Tất cả thương hiệu</option>
+
+                <% brands.forEach(b => { %>
+
+                  <option value="<%= b.id %>"
+                    <%= Number(b.id) === filters.brandId
+                      ? 'selected' : '' %>>
+
+                    <%= b.name %>
+
+                  </option>
+
+                <% }) %>
+
+              </select>
+
+            </div>
+
+            <!-- Kích thước -->
+
+            <div class="mb-3">
+
+              <label class="form-label fw-bold" for="size">
+                Kích thước
+              </label>
+
+              <select id="size" name="kich_thuoc"
+                class="form-select">
+
+                <option value="">Tất cả kích thước</option>
+
+                <% sizes.forEach(s => { %>
+
+                  <option value="<%= s.size %>"
+                    <%= s.size === filters.size
+                      ? 'selected' : '' %>>
+
+                    <%= s.size %>
+
+                  </option>
+
+                <% }) %>
+
+              </select>
+
+            </div>
+
+            <!-- Màu sắc -->
+
+            <div class="mb-3">
+
+              <label class="form-label fw-bold" for="color">
+                Màu sắc
+              </label>
+
+              <select id="color" name="mau_sac"
+                class="form-select">
+
+                <option value="">Tất cả màu sắc</option>
+
+                <% colors.forEach(c => { %>
+
+                  <option value="<%= c.color %>"
+                    <%= c.color === filters.color
+                      ? 'selected' : '' %>>
+
+                    <%= c.color %>
+
+                  </option>
+
+                <% }) %>
+
+              </select>
+
+            </div>
+
+            <!-- Giá thấp nhất -->
+
+            <div class="mb-3">
+
+              <label class="form-label fw-bold" for="minPrice">
+                Giá từ (VNĐ)
+              </label>
+
+              <input
+                id="minPrice"
+                type="number"
+                name="gia_tu"
+                class="form-control"
+                min="0"
+                step="1"
+                max="999999999999"
+                placeholder="Giá thấp nhất"
+                value="<%= filters.minPrice ?? '' %>"
+              >
+
+            </div>
+
+            <!-- Giá cao nhất -->
+
+            <div class="mb-3">
+
+              <label class="form-label fw-bold" for="maxPrice">
+                Giá đến (VNĐ)
+              </label>
+
+              <input
+                id="maxPrice"
+                type="number"
+                name="gia_den"
+                class="form-control"
+                min="0"
+                step="1"
+                max="999999999999"
+                placeholder="Giá cao nhất"
+                value="<%= filters.maxPrice ?? '' %>"
+              >
+
+            </div>
+
+            <!-- Tình trạng tồn kho -->
+
+            <div class="form-check mb-3">
+
+              <input
+                type="checkbox"
+                class="form-check-input"
+                name="con_hang"
+                id="inStock"
+                value="1"
+                <%= filters.inStock ? 'checked' : '' %>
+              >
+
+              <label class="form-check-label" for="inStock">
+                Chỉ hiển thị hàng còn bán
+              </label>
+
+            </div>
+
+            <button type="submit"
+              class="btn btn-dark w-100 mb-2">
+
+              Áp dụng bộ lọc
+
+            </button>
+
+            <a href="/san-pham"
+              class="btn btn-outline-secondary w-100">
+
+              Xóa bộ lọc
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+
+      <!-- DANH SÁCH SẢN PHẨM -->
+
+      <section class="col-12 col-lg-9">
+
+        <!-- Sắp xếp -->
+
+        <div class="d-flex flex-wrap
+          justify-content-between align-items-center
+          gap-2 mb-4">
+
+          <span>
+            Tìm thấy <strong><%= total %></strong> sản phẩm
+          </span>
+
+          <select name="sap_xep" class="form-select sort-select"
+            aria-label="Sắp xếp sản phẩm">
+
+            <option value="newest"
+              <%= filters.sort === 'newest'
+                ? 'selected' : '' %>>
+              Mới nhất
+            </option>
+
+            <option value="price_asc"
+              <%= filters.sort === 'price_asc'
+                ? 'selected' : '' %>>
+              Giá tăng dần
+            </option>
+
+            <option value="price_desc"
+              <%= filters.sort === 'price_desc'
+                ? 'selected' : '' %>>
+              Giá giảm dần
+            </option>
+
+            <option value="name_asc"
+              <%= filters.sort === 'name_asc'
+                ? 'selected' : '' %>>
+              Tên A - Z
+            </option>
+
+          </select>
+
+          <button type="submit"
+            class="btn btn-outline-dark">
+            Sắp xếp
+          </button>
+
+        </div>
+
+        <!-- Không tìm thấy sản phẩm -->
+
+        <% if (products.length === 0) { %>
+
+          <div class="alert alert-warning text-center">
+
+            Không tìm thấy sản phẩm phù hợp.
+
+            <div class="mt-3">
+
+              <a href="/san-pham" class="btn btn-dark">
+                Xem tất cả sản phẩm
+              </a>
+
+            </div>
+
+          </div>
+
+        <% } else { %>
+
+          <div class="row g-4">
+
+            <% products.forEach(product => { %>
+
+              <div class="col-12 col-sm-6 col-xl-4">
+
+                <div class="card product-card h-100">
+
+                  <!-- Hình ảnh -->
+
+                  <a href="/san-pham/<%= product.id %>">
+
+                    <% if (product.main_image) { %>
+
+                      <img
+                        src="<%= product.main_image %>"
+                        alt="<%= product.name %>"
+                        class="card-img-top img-fluid product-image"
+                        loading="lazy"
+                      >
+
+                    <% } else { %>
+
+                      <div class="product-no-image">
+                        Chưa có hình ảnh
+                      </div>
+
+                    <% } %>
+
+                  </a>
+
+                  <div class="card-body d-flex flex-column">
+
+                    <small class="text-muted">
+                      <%= product.brand_name %>
+                    </small>
+
+                    <h5 class="fw-bold mt-2">
+                      <%= product.name %>
+                    </h5>
+
+                    <p class="product-price">
+                      Từ <%= Number(product.price)
+                        .toLocaleString('vi-VN') %>đ
+                    </p>
+
+                    <% if (Number(product.available_stock) > 0) { %>
+
+                      <p class="text-success">Còn hàng</p>
+
+                    <% } else { %>
+
+                      <p class="text-danger">Hết hàng</p>
+
+                    <% } %>
+
+                    <a href="/san-pham/<%= product.id %>"
+                      class="btn btn-dark w-100 mt-auto">
+
+                      Xem chi tiết
+
+                    </a>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            <% }) %>
+
+          </div>
+
+
+          <!-- PHÂN TRANG -->
+
+          <% if (totalPages > 1) { %>
+
+            <nav class="mt-5" aria-label="Phân trang">
+
+              <ul class="pagination justify-content-center">
+
+                <% if (currentPage > 1) { %>
+
+                  <li class="page-item">
+
+                    <a class="page-link"
+                      href="<%= pageUrl(currentPage - 1) %>">
+                      Trước
+                    </a>
+
+                  </li>
+
+                <% } %>
+
+                <li class="page-item active">
+
+                  <span class="page-link">
+                    <%= currentPage %> / <%= totalPages %>
+                  </span>
+
+                </li>
+
+                <% if (currentPage < totalPages) { %>
+
+                  <li class="page-item">
+
+                    <a class="page-link"
+                      href="<%= pageUrl(currentPage + 1) %>">
+                      Sau
+                    </a>
+
+                  </li>
+
+                <% } %>
+
+              </ul>
+
+            </nav>
+
+          <% } %>
+
+        <% } %>
+
+      </section>
+
+    </div>
+
+  </form>
+
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,130 @@
+<!-- Header dùng chung -->
+<%- include('../partials/header') %>
+
+  <main class="container py-5">
+
+    <div class="row justify-content-center">
+
+      <div class="col-12 col-md-8 col-lg-5">
+
+        <div class="card border-0 shadow-sm rounded-4">
+
+          <div class="card-body p-4 p-md-5">
+
+            <!-- Tiêu đề -->
+            <h2 class="text-center fw-bold mb-3">
+              Đăng ký tài khoản
+            </h2>
+
+            <p class="text-center text-muted mb-4">
+              Tạo tài khoản khách hàng HIDO Sport
+            </p>
+
+            <!-- Thông báo lỗi -->
+            <% if (error) { %>
+
+              <div class="alert alert-danger" role="alert">
+                <%= error %>
+              </div>
+
+              <% } %>
+
+                <!-- Thông báo thành công -->
+                <% if (success) { %>
+
+                  <div class="alert alert-success" role="status">
+                    <%= success %>
+                  </div>
+
+                  <p class="text-muted text-center">
+                    Tài khoản đã được tạo thành công.
+                    Bạn có thể đăng nhập để sử dụng HIDO Sport.
+                  </p>
+
+                  <a href="/dang-nhap" class="btn btn-outline-dark w-100">
+                    Đến trang đăng nhập
+                  </a>
+                  <a href="/dang-ky" class="btn btn-outline-dark w-100">
+                    Đăng ký tài khoản khác
+                  </a>
+
+                  <% } else { %>
+
+                    <!-- Form đăng ký -->
+                    <form action="/dang-ky" method="POST">
+                      <!-- CSRF token -->
+                      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                      <!-- Họ và tên -->
+                      <div class="mb-3">
+
+                        <label for="fullName" class="form-label">
+                          Họ và tên
+                        </label>
+
+                        <input type="text" class="form-control" id="fullName" name="fullName"
+                          placeholder="Nhập họ và tên" autocomplete="name" minlength="2" maxlength="100"
+                          value="<%= old.fullName %>" required>
+
+                      </div>
+
+                      <!-- Email -->
+                      <div class="mb-3">
+
+                        <label for="email" class="form-label">
+                          Email
+                        </label>
+
+                        <input type="email" class="form-control" id="email" name="email" placeholder="example@gmail.com"
+                          autocomplete="email" maxlength="191" value="<%= old.email %>" required>
+
+                      </div>
+
+                      <!-- Mật khẩu -->
+                      <div class="mb-4">
+
+                        <label for="password" class="form-label">
+                          Mật khẩu
+                        </label>
+
+                        <input type="password" class="form-control" id="password" name="password"
+                          placeholder="Nhập mật khẩu" autocomplete="new-password" minlength="8"
+                          aria-describedby="passwordHelp" required>
+
+                        <div id="passwordHelp" class="form-text">
+                          Mật khẩu cần ít nhất 8 ký tự và
+                          không vượt quá 72 byte UTF-8.
+                        </div>
+
+
+                      </div>
+                      <!-- Xác nhận mật khẩu -->
+                      <div class="mb-3">
+                        <label for="confirmPassword" class="form-label">
+                          Xác nhận mật khẩu
+                        </label>
+
+                        <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
+                          placeholder="Nhập lại mật khẩu" autocomplete="new-password" minlength="8" required>
+                      </div>
+
+                      <!-- Nút đăng ký -->
+                      <button type="submit" class="btn btn-dark w-100 py-2 fw-bold">
+                        Đăng ký
+                      </button>
+
+                    </form>
+
+                    <% } %>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer dùng chung -->
+  <%- include('../partials/footer') %>

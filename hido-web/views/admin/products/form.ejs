@@ -1,0 +1,347 @@
+
+<%- include('../../partials/header') %>
+
+<main class="container-fluid">
+
+  <div class="row">
+
+    <!-- MENU QUẢN TRỊ -->
+    <div class="col-12 col-lg-3 col-xl-2 p-0">
+      <%- include('../sidebar') %>
+    </div>
+
+    <section class="col-12 col-lg-9 col-xl-10 p-4">
+
+      <h1 class="fw-bold mb-4">
+
+        <%= mode === 'create'
+          ? 'THÊM SẢN PHẨM'
+          : 'CHỈNH SỬA SẢN PHẨM' %>
+
+      </h1>
+
+      <% if (error) { %>
+        <div class="alert alert-danger">
+          <%= error %>
+        </div>
+      <% } %>
+
+      <div class="card shadow-sm">
+
+        <div class="card-body p-4">
+
+          <!-- FORM TẢI ẢNH -->
+          <form
+            method="POST"
+            enctype="multipart/form-data"
+            action="<%= mode === 'create'
+              ? '/admin/san-pham/them'
+              : '/admin/san-pham/' + product.id + '/sua' %>"
+          >
+
+            <input
+              type="hidden"
+              name="_csrf"
+              value="<%= csrfToken %>"
+            >
+
+            <div class="row g-3">
+
+              <!-- MÃ SẢN PHẨM -->
+              <div class="col-md-6">
+
+                <label for="productCode"
+                  class="form-label fw-bold">
+                  Mã sản phẩm *
+                </label>
+
+                <input
+                  type="text"
+                  id="productCode"
+                  name="product_code"
+                  class="form-control"
+                  value="<%= product.product_code %>"
+                  placeholder="Ví dụ: SP004"
+                  maxlength="50"
+                  pattern="[A-Za-z0-9_\-]+"
+                  required
+                >
+
+              </div>
+
+              <!-- TÊN SẢN PHẨM -->
+              <div class="col-md-6">
+
+                <label for="productName"
+                  class="form-label fw-bold">
+                  Tên sản phẩm *
+                </label>
+
+                <input
+                  type="text"
+                  id="productName"
+                  name="name"
+                  class="form-control"
+                  value="<%= product.name %>"
+                  maxlength="200"
+                  placeholder="Nhập tên sản phẩm..."
+                  required
+                >
+
+              </div>
+
+              <!-- DANH MỤC -->
+              <div class="col-md-6">
+
+                <label for="category"
+                  class="form-label fw-bold">
+                  Danh mục *
+                </label>
+
+                <select
+                  id="category"
+                  name="category_id"
+                  class="form-select"
+                  required
+                >
+
+                  <option value="">
+                    -- Chọn danh mục --
+                  </option>
+
+                  <% categories.forEach(category => { %>
+
+                    <% const selected =
+                      Number(category.id) ===
+                      Number(product.category_id); %>
+
+                    <option
+                      value="<%= category.id %>"
+                      <%= selected ? 'selected' : '' %>
+                      <%= Number(category.is_active) !== 1 && !selected
+                        ? 'disabled' : '' %>
+                    >
+
+                      <%= category.name %>
+
+                      <%= Number(category.is_active) !== 1
+                        ? ' (Đang ẩn)' : '' %>
+
+                    </option>
+
+                  <% }) %>
+
+                </select>
+
+              </div>
+
+              <!-- THƯƠNG HIỆU -->
+              <div class="col-md-6">
+
+                <label for="brand"
+                  class="form-label fw-bold">
+                  Thương hiệu *
+                </label>
+
+                <select
+                  id="brand"
+                  name="brand_id"
+                  class="form-select"
+                  required
+                >
+
+                  <option value="">
+                    -- Chọn thương hiệu --
+                  </option>
+
+                  <% brands.forEach(brand => { %>
+
+                    <% const selected =
+                      Number(brand.id) ===
+                      Number(product.brand_id); %>
+
+                    <option
+                      value="<%= brand.id %>"
+                      <%= selected ? 'selected' : '' %>
+                      <%= Number(brand.is_active) !== 1 && !selected
+                        ? 'disabled' : '' %>
+                    >
+
+                      <%= brand.name %>
+
+                      <%= Number(brand.is_active) !== 1
+                        ? ' (Đang ẩn)' : '' %>
+
+                    </option>
+
+                  <% }) %>
+
+                </select>
+
+              </div>
+
+              <!-- GIÁ CƠ BẢN -->
+              <div class="col-md-6">
+
+                <label for="price"
+                  class="form-label fw-bold">
+                  Giá cơ bản (VNĐ) *
+                </label>
+
+                <input
+                  type="number"
+                  id="price"
+                  name="base_price"
+                  class="form-control"
+                  min="0"
+                  max="999999999999"
+                  step="1"
+                  value="<%= String(product.base_price ?? '').replace(/\.0+$/, '') %>"
+                  required
+                >
+
+              </div>
+
+              <!-- MÔ TẢ -->
+              <div class="col-12">
+
+                <label for="description"
+                  class="form-label fw-bold">
+                  Mô tả sản phẩm
+                </label>
+
+                <textarea
+                  id="description"
+                  name="description"
+                  class="form-control"
+                  rows="5"
+                  maxlength="5000"
+                  placeholder="Nhập mô tả sản phẩm..."
+                ><%= product.description || '' %></textarea>
+
+              </div>
+
+              <!-- HÌNH ẢNH -->
+              <div class="col-12">
+
+                <label for="image"
+                  class="form-label fw-bold">
+                  Hình ảnh sản phẩm
+                </label>
+
+                <div class="mb-3">
+
+                  <img
+                    id="imagePreview"
+                    src="<%= product.main_image || '' %>"
+                    alt="Ảnh xem trước"
+                    class="admin-image-preview"
+                    <%= product.main_image ? '' : 'hidden' %>
+                  >
+
+                </div>
+
+                <input
+                  type="file"
+                  id="image"
+                  name="image"
+                  class="form-control"
+                  accept=".jpg,.jpeg,.png,.webp"
+                >
+
+                <small class="text-muted">
+                  JPG, PNG, WEBP. Dung lượng tối đa 5 MB.
+                </small>
+
+                <% if (mode === 'edit') { %>
+                  <p class="text-muted mt-2">
+                    Nếu không chọn ảnh mới, hệ thống
+                    sẽ giữ nguyên ảnh hiện tại.
+                  </p>
+                <% } %>
+
+              </div>
+
+            </div>
+
+            <hr>
+
+            <div class="alert alert-info">
+              Kích thước, màu sắc và SKU sẽ được
+              quản lý tại chức năng biến thể sản phẩm.
+              Tồn kho được quản lý riêng.
+            </div>
+
+            <!-- NÚT LƯU -->
+            <div class="d-flex gap-2">
+
+              <button type="submit" class="btn btn-dark">
+
+                <%= mode === 'create'
+                  ? 'Thêm sản phẩm'
+                  : 'Lưu thay đổi' %>
+
+              </button>
+
+              <a href="/admin/san-pham"
+                class="btn btn-outline-secondary">
+                Quay lại
+              </a>
+
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<!-- XEM TRƯỚC ẢNH KHI CHỌN FILE -->
+<script>
+  const imageInput = document.getElementById('image');
+  const preview = document.getElementById('imagePreview');
+
+  const originalSrc = preview.getAttribute('src');
+
+  let previewUrl = null;
+
+  imageInput.addEventListener('change', () => {
+
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+      previewUrl = null;
+    }
+
+    const file = imageInput.files[0];
+
+    if (!file || file.size > 5 * 1024 * 1024) {
+
+      if (file) {
+        alert('Dung lượng ảnh không được vượt quá 5 MB.');
+        imageInput.value = '';
+      }
+
+      preview.src = originalSrc || '';
+      preview.hidden = !originalSrc;
+      return;
+    }
+
+    previewUrl = URL.createObjectURL(file);
+
+    preview.src = previewUrl;
+    preview.hidden = false;
+  });
+
+  window.addEventListener('pagehide', () => {
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+    }
+  });
+</script>
+
+<%- include('../../partials/footer') %>

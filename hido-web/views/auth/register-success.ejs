@@ -1,0 +1,48 @@
+
+<%- include('../partials/header') %>
+
+<main class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-5">
+
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-5 text-center">
+
+          <div class="text-success mb-3"
+               style="font-size: 60px;">
+            &#10004;
+          </div>
+
+          <h3 class="fw-bold text-success mb-3">
+            Đăng ký thành công!
+          </h3>
+
+          <p>
+            Tài khoản HIDO Sport của bạn đã
+            được tạo thành công.
+          </p>
+
+          <p class="text-muted">
+            Đang chuyển đến trang đăng nhập
+            sau 3 giây...
+          </p>
+
+          <a href="/dang-nhap"
+             class="btn btn-dark w-100 mt-3">
+            Đăng nhập ngay
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<script>
+  setTimeout(function () {
+    window.location.replace('/dang-nhap');
+  }, 3000);
+</script>
+
+<%- include('../partials/footer') %>

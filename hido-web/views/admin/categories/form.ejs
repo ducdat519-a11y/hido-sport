@@ -1,0 +1,149 @@
+
+<%- include('../../partials/header') %>
+
+<main class="container-fluid">
+
+  <div class="row">
+
+    <!-- MENU QUẢN TRỊ -->
+
+    <div class="col-12 col-lg-3 col-xl-2 p-0">
+
+      <%- include('../sidebar') %>
+
+    </div>
+
+    <!-- NỘI DUNG -->
+
+    <section class="col-12 col-lg-9 col-xl-10 p-4">
+
+      <!-- Tiêu đề -->
+
+      <h1 class="fw-bold mb-4">
+
+        <%= mode === 'create'
+          ? 'THÊM DANH MỤC'
+          : 'CHỈNH SỬA DANH MỤC' %>
+
+      </h1>
+
+      <div class="card shadow-sm"
+        style="max-width: 800px;">
+
+        <div class="card-body p-4">
+
+          <!-- Thông báo lỗi -->
+
+          <% if (error) { %>
+
+            <div class="alert alert-danger">
+
+              <%= error %>
+
+            </div>
+
+          <% } %>
+
+          <!-- Biểu mẫu -->
+
+          <form
+            method="POST"
+            action="<%= mode === 'create'
+              ? '/admin/danh-muc/them'
+              : '/admin/danh-muc/' + category.id + '/sua' %>"
+          >
+
+            <!-- CSRF -->
+
+            <input
+              type="hidden"
+              name="_csrf"
+              value="<%= csrfToken %>"
+            >
+
+            <!-- Tên danh mục -->
+
+            <div class="mb-3">
+
+              <label
+                for="name"
+                class="form-label fw-bold"
+              >
+                Tên danh mục
+                <span class="text-danger">*</span>
+              </label>
+
+              <input
+                type="text"
+                id="name"
+                name="name"
+                class="form-control"
+                value="<%= category.name %>"
+                placeholder="Nhập tên danh mục..."
+                maxlength="100"
+                required
+              >
+
+            </div>
+
+            <!-- Mô tả -->
+
+            <div class="mb-3">
+
+              <label
+                for="description"
+                class="form-label fw-bold"
+              >
+                Mô tả danh mục
+              </label>
+
+              <textarea
+                id="description"
+                name="description"
+                class="form-control"
+                rows="5"
+                maxlength="2000"
+                placeholder="Nhập mô tả danh mục..."
+              ><%= category.description || '' %></textarea>
+
+            </div>
+
+            <hr>
+
+            <!-- Nút lưu và quay lại -->
+
+            <div class="d-flex gap-2">
+
+              <button
+                type="submit"
+                class="btn btn-dark"
+              >
+
+                <%= mode === 'create'
+                  ? 'Thêm danh mục'
+                  : 'Lưu thay đổi' %>
+
+              </button>
+
+              <a
+                href="/admin/danh-muc"
+                class="btn btn-outline-secondary"
+              >
+                Quay lại
+              </a>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<%- include('../../partials/footer') %>

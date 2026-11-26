@@ -1,0 +1,91 @@
+<%- include('../partials/header') %>
+
+  <main class="container py-5">
+
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6">
+
+        <div class="card border-0 shadow-sm rounded-4">
+
+          <div class="card-body p-4 p-md-5">
+
+            <h2 class="fw-bold text-center mb-3">
+              Tài khoản của tôi
+            </h2>
+
+            <p class="text-muted text-center mb-4">
+              Thông tin tài khoản HIDO Sport
+            </p>
+
+            <div class="mb-3">
+              <label class="form-label">
+                Họ và tên
+              </label>
+
+              <input type="text" class="form-control" value="<%= profile.full_name %>" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">
+                Email
+              </label>
+
+              <input type="email" class="form-control" value="<%= profile.email %>" readonly>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">
+                Loại tài khoản
+              </label>
+
+              <input type="text" class="form-control" value="<%=
+                profile.role === 'CUSTOMER'
+                  ? 'Khách hàng'
+                  : profile.role === 'STAFF'
+                    ? 'Nhân viên'
+                    : profile.role === 'ADMIN'
+                      ? 'Quản trị viên'
+                      : profile.role
+              %>" readonly>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">
+                Số điện thoại
+              </label>
+
+              <input type="text" class="form-control" value="<%= profile.phone %>" readonly>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">
+                Địa chỉ
+              </label>
+
+              <input type="text" class="form-control" value="<%= profile.address %>" readonly>
+            </div>
+
+            <!-- Bước 8.2 mới tạo chức năng chỉnh sửa -->
+
+            <a href="/chinh-sua-tai-khoan" class="btn btn-dark w-100 mb-3">
+              Chỉnh sửa thông tin
+            </a>
+
+            <a href="/doi-mat-khau" class="btn btn-outline-secondary w-100">
+              Đổi mật khẩu
+            </a>
+
+            <div class="text-center mt-4">
+              <a href="/" class="text-decoration-none">
+                Quay về trang chủ
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <%- include('../partials/footer') %>

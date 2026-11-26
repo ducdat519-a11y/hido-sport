@@ -1,0 +1,92 @@
+<aside class="admin-sidebar">
+
+  <h5 class="fw-bold mb-4">
+    HIDO ADMIN
+  </h5>
+
+  <nav class="nav flex-column">
+
+    <a href="/admin" class="admin-menu <%= activePage === 'dashboard'
+        ? 'active' : '' %>">
+      Tổng quan
+    </a>
+
+    <!-- QUẢN LÝ SẢN PHẨM -->
+
+    <span class="admin-menu-heading">
+      QUẢN LÝ SẢN PHẨM
+    </span>
+
+
+
+    <a href="/admin/danh-muc" class="admin-menu <%= activePage === 'categories'
+    ? 'active' : '' %>">
+      Quản lý danh mục
+    </a>
+
+
+    <a href="/admin/thuong-hieu" class="admin-menu <%= activePage === 'brands'
+    ? 'active' : '' %>">
+      Quản lý thương hiệu
+    </a>
+
+
+    <a href="/admin/san-pham" class="admin-menu <%= activePage === 'products'
+    ? 'active' : '' %>">
+      Quản lý sản phẩm
+    </a>
+
+
+    <span class="admin-menu pending">
+      Quản lý biến thể
+    </span>
+
+    <!-- QUẢN LÝ KINH DOANH -->
+
+    <span class="admin-menu-heading">
+      QUẢN LÝ KINH DOANH
+    </span>
+
+    <span class="admin-menu pending">
+      Quản lý đơn hàng
+    </span>
+
+    <span class="admin-menu pending">
+      Quản lý kho hàng
+    </span>
+
+    <span class="admin-menu pending">
+      Bán hàng tại quầy
+    </span>
+
+    <span class="admin-menu pending">
+      Quản lý mã giảm giá
+    </span>
+
+    <span class="admin-menu pending">
+      Quản lý hoàn tiền
+    </span>
+
+    <!-- QUẢN LÝ HỆ THỐNG -->
+
+    <span class="admin-menu-heading">
+      QUẢN LÝ HỆ THỐNG
+    </span>
+
+    <span class="admin-menu pending">
+      Quản lý nhân viên
+    </span>
+
+    <span class="admin-menu pending">
+      Báo cáo thống kê
+    </span>
+
+    <hr>
+
+    <a href="/" class="admin-menu">
+      Về trang cửa hàng
+    </a>
+
+  </nav>
+
+</aside>

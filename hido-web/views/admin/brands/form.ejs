@@ -1,0 +1,130 @@
+
+<%- include('../../partials/header') %>
+
+<main class="container-fluid">
+
+  <div class="row">
+
+    <!-- Menu quản trị -->
+    <div class="col-12 col-lg-3 col-xl-2 p-0">
+      <%- include('../sidebar') %>
+    </div>
+
+    <section class="col-12 col-lg-9 col-xl-10 p-4">
+
+      <h1 class="fw-bold mb-4">
+
+        <%= mode === 'create'
+          ? 'THÊM THƯƠNG HIỆU'
+          : 'CHỈNH SỬA THƯƠNG HIỆU' %>
+
+      </h1>
+
+      <div class="card shadow-sm"
+        style="max-width: 800px;">
+
+        <div class="card-body p-4">
+
+          <!-- Thông báo lỗi -->
+          <% if (error) { %>
+
+            <div class="alert alert-danger">
+              <%= error %>
+            </div>
+
+          <% } %>
+
+          <form
+            method="POST"
+            action="<%= mode === 'create'
+              ? '/admin/thuong-hieu/them'
+              : '/admin/thuong-hieu/' + brand.id + '/sua' %>"
+          >
+
+            <!-- CSRF -->
+            <input
+              type="hidden"
+              name="_csrf"
+              value="<%= csrfToken %>"
+            >
+
+            <!-- Tên thương hiệu -->
+            <div class="mb-3">
+
+              <label for="name"
+                class="form-label fw-bold">
+
+                Tên thương hiệu
+                <span class="text-danger">*</span>
+
+              </label>
+
+              <input
+                type="text"
+                id="name"
+                name="name"
+                class="form-control"
+                value="<%= brand.name %>"
+                placeholder="Nhập tên thương hiệu..."
+                maxlength="100"
+                required
+              >
+
+            </div>
+
+            <!-- Mô tả -->
+            <div class="mb-3">
+
+              <label for="description"
+                class="form-label fw-bold">
+
+                Mô tả thương hiệu
+
+              </label>
+
+              <textarea
+                id="description"
+                name="description"
+                class="form-control"
+                rows="5"
+                maxlength="2000"
+                placeholder="Nhập mô tả thương hiệu..."
+              ><%= brand.description || '' %></textarea>
+
+            </div>
+
+            <hr>
+
+            <div class="d-flex gap-2">
+
+              <button type="submit"
+                class="btn btn-dark">
+
+                <%= mode === 'create'
+                  ? 'Thêm thương hiệu'
+                  : 'Lưu thay đổi' %>
+
+              </button>
+
+              <a href="/admin/thuong-hieu"
+                class="btn btn-outline-secondary">
+
+                Quay lại
+
+              </a>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<%- include('../../partials/footer') %>

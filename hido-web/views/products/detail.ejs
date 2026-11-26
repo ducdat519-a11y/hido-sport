@@ -1,0 +1,184 @@
+<%- include('../partials/header') %>
+
+    <main class="container py-5">
+
+        <!-- Đường dẫn điều hướng -->
+        <nav class="mb-4">
+            <a href="/">Trang chủ</a> /
+            <a href="/san-pham">Sản phẩm</a> /
+            <%= product.name %>
+        </nav>
+
+        <div class="row g-5">
+
+            <!-- Hình ảnh sản phẩm -->
+            <div class="col-12 col-lg-6">
+
+                <% if (product.main_image) { %>
+
+                    <img src="<%= product.main_image %>" alt="<%= product.name %>"
+                        class="img-fluid product-detail-image">
+
+                    <% } else { %>
+
+                        <div class="product-detail-placeholder">
+                            Chưa có hình ảnh sản phẩm
+                        </div>
+
+                        <% } %>
+
+            </div>
+            <!-- Thông tin sản phẩm -->
+            <div class="col-lg-6">
+
+                <h1 class="fw-bold mb-3">
+                    <%= product.name %>
+                </h1>
+
+                <p>
+                    Mã sản phẩm: <%= product.product_code %>
+                </p>
+
+                <p>
+                    Thương hiệu: <%= product.brand_name %>
+                </p>
+
+                <p>
+                    Danh mục: <%= product.category_name %>
+                </p>
+
+                <!-- Giá bán -->
+                <h2 id="productPrice" class="product-price">
+                    <%= Number(product.base_price) .toLocaleString('vi-VN') %>đ
+                </h2>
+
+                <hr>
+
+                <% if (variants.length===0) { %>
+
+                    <div class="alert alert-warning">
+                        Sản phẩm chưa có biến thể để bán.
+                    </div>
+
+                    <% } else { %>
+
+                        <div id="variantSelector" data-variants="<%= JSON.stringify(variants) %>">
+
+                            <!-- Chọn kích thước -->
+                            <div class="mb-3">
+
+                                <label for="productSize" class="form-label fw-bold">
+                                    Kích thước
+                                </label>
+
+                                <select id="productSize" class="form-select">
+
+                                    <option value="">
+                                        -- Chọn kích thước --
+                                    </option>
+
+                                    <% const sizes=[ ...new Set(variants.map(v=> v.size))
+                                        ]; %>
+
+                                        <% sizes.forEach(size=> { %>
+
+                                            <option value="<%= size %>">
+                                                <%= size %>
+                                            </option>
+
+                                            <% }) %>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Chọn màu sắc -->
+                            <div class="mb-3">
+
+                                <label for="productColor" class="form-label fw-bold">
+                                    Màu sắc
+                                </label>
+
+                                <select id="productColor" class="form-select" disabled>
+
+                                    <option value="">
+                                        -- Chọn màu sắc --
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Mã SKU -->
+                            <p>
+                                Mã SKU:
+                                <strong id="productSku">Chưa chọn</strong>
+                            </p>
+
+                            <!-- Thông báo tồn kho -->
+                            <div id="stockMessage" class="alert alert-secondary" aria-live="polite">
+                                Vui lòng chọn kích thước và màu sắc.
+                            </div>
+
+                            <!-- Số lượng -->
+                            <div class="mb-3">
+
+                                <label for="productQuantity" class="form-label fw-bold">
+                                    Số lượng
+                                </label>
+
+                                <input type="number" id="productQuantity" class="form-control quantity-input" value="1"
+                                    min="1" disabled>
+
+                            </div>
+
+                            <!-- ID biến thể đã chọn -->
+                            <input type="hidden" id="variantId" value="">
+
+                            <!-- Tổng tiền tạm tính -->
+                            <p>
+                                Tạm tính:
+                                <strong id="productSubtotal" class="text-danger">
+                                    ---
+                                </strong>
+                            </p>
+
+                            <!-- Giỏ hàng sẽ thực hiện ở Bài 8 -->
+                            <button type="button" class="btn btn-dark btn-lg w-100" disabled>
+                                Thêm vào giỏ hàng
+                            </button>
+
+                            <small class="text-muted">
+                                Chức năng giỏ hàng đang được phát triển.
+                            </small>
+
+                        </div>
+
+                        <% } %>
+
+            </div>
+
+        </div>
+
+        <!-- Mô tả sản phẩm -->
+        <div class="card mt-5">
+
+            <div class="card-header bg-dark text-white">
+                MÔ TẢ SẢN PHẨM
+            </div>
+
+            <div class="card-body">
+
+                <p class="product-description mb-0">
+                    <%= product.description || 'Chưa có mô tả.' %>
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="/js/product.js"></script>
+
+    <%- include('../partials/footer') %>

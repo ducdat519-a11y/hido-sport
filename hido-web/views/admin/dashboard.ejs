@@ -1,0 +1,125 @@
+
+<%- include('../partials/header') %>
+
+<main class="container-fluid">
+
+  <div class="row">
+
+    <!-- MENU BÊN TRÁI -->
+
+    <div class="col-12 col-lg-3 col-xl-2 p-0">
+
+      <%- include('sidebar') %>
+
+    </div>
+
+    <!-- NỘI DUNG BÊN PHẢI -->
+
+    <section class="col-12 col-lg-9 col-xl-10 p-4">
+
+      <h1 class="fw-bold mb-3">
+        TỔNG QUAN QUẢN TRỊ
+      </h1>
+
+      <p class="text-muted">
+        Xin chào, <%= admin.fullName %>.
+        Chào mừng bạn đến hệ thống quản trị HIDO Sport.
+      </p>
+
+      <hr>
+
+      <!-- DỮ LIỆU THỐNG KÊ -->
+
+      <% const cards = [
+        {
+          name: 'Danh mục sản phẩm',
+          value: stats.categories
+        },
+        {
+          name: 'Thương hiệu',
+          value: stats.brands
+        },
+        {
+          name: 'Sản phẩm',
+          value: stats.products
+        },
+        {
+          name: 'Biến thể sản phẩm',
+          value: stats.variants
+        },
+        {
+          name: 'Đơn hàng',
+          value: stats.orders
+        },
+        {
+          name: 'Khách hàng',
+          value: stats.customers
+        }
+      ]; %>
+
+      <div class="row g-4 mt-2">
+
+        <% cards.forEach(card => { %>
+
+          <div class="col-12 col-sm-6 col-xl-4">
+
+            <div class="card admin-stat-card h-100">
+
+              <div class="card-body p-4">
+
+                <p class="text-muted mb-2">
+                  <%= card.name %>
+                </p>
+
+                <h2 class="fw-bold mb-0">
+                  <%= Number(card.value)
+                    .toLocaleString('vi-VN') %>
+                </h2>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        <% }) %>
+
+      </div>
+
+      <!-- THÔNG TIN QUẢN TRỊ VIÊN -->
+
+      <div class="card mt-4">
+
+        <div class="card-header bg-dark text-white">
+          THÔNG TIN QUẢN TRỊ VIÊN
+        </div>
+
+        <div class="card-body">
+
+          <p>
+            Họ tên:
+            <strong><%= admin.fullName %></strong>
+          </p>
+
+          <p>
+            Vai trò:
+            <span class="badge bg-success">
+              Quản trị viên
+            </span>
+          </p>
+
+          <p class="mb-0">
+            Bạn có quyền truy cập hệ thống quản trị.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<%- include('../partials/footer') %>

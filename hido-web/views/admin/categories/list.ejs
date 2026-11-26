@@ -1,0 +1,209 @@
+
+<%- include('../../partials/header') %>
+
+<main class="container-fluid">
+
+  <div class="row">
+
+    <!-- MENU QUẢN TRỊ BÊN TRÁI -->
+
+    <div class="col-12 col-lg-3 col-xl-2 p-0">
+
+      <%- include('../sidebar') %>
+
+    </div>
+
+    <!-- NỘI DUNG BÊN PHẢI -->
+
+    <section class="col-12 col-lg-9 col-xl-10 p-4">
+
+      <div class="d-flex flex-wrap
+        justify-content-between align-items-center
+        gap-3 mb-4">
+
+        <h1 class="fw-bold mb-0">
+          QUẢN LÝ DANH MỤC
+        </h1>
+
+        <a
+          href="/admin/danh-muc/them"
+          class="btn btn-dark"
+        >
+          + Thêm danh mục
+        </a>
+
+      </div>
+
+      <!-- Thông báo thành công -->
+
+      <% if (message) { %>
+
+        <div class="alert alert-success">
+          <%= message %>
+        </div>
+
+      <% } %>
+
+      <!-- Tổng số danh mục -->
+
+      <p class="text-muted">
+        Tổng số:
+        <strong><%= categories.length %></strong>
+        danh mục.
+      </p>
+
+      <!-- Bảng danh sách -->
+
+      <div class="card shadow-sm">
+
+        <div class="table-responsive">
+
+          <table class="table table-hover
+            align-middle mb-0">
+
+            <thead class="table-dark">
+
+              <tr>
+                <th>ID</th>
+                <th>Tên danh mục</th>
+                <th>Mô tả</th>
+                <th>Sản phẩm</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <% if (categories.length === 0) { %>
+
+                <tr>
+                  <td colspan="6"
+                    class="text-center py-4">
+                    Chưa có danh mục sản phẩm.
+                  </td>
+                </tr>
+
+              <% } %>
+
+              <% categories.forEach(category => { %>
+
+                <tr>
+
+                  <td>
+                    <%= category.id %>
+                  </td>
+
+                  <td class="fw-bold">
+                    <%= category.name %>
+                  </td>
+
+                  <td>
+                    <%= category.description || '---' %>
+                  </td>
+
+                  <td>
+                    <%= category.product_count %>
+                  </td>
+
+                  <!-- Trạng thái -->
+
+                  <td>
+
+                    <% if (Number(category.is_active) === 1) { %>
+
+                      <span class="badge bg-success">
+                        Hiển thị
+                      </span>
+
+                    <% } else { %>
+
+                      <span class="badge bg-secondary">
+                        Đang ẩn
+                      </span>
+
+                    <% } %>
+
+                  </td>
+
+                  <!-- Thao tác -->
+
+                  <td>
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                      <!-- Nút sửa -->
+
+                      <a
+                        href="/admin/danh-muc/<%= category.id %>/sua"
+                        class="btn btn-outline-primary btn-sm"
+                      >
+                        Sửa
+                      </a>
+
+                      <!-- Nút ẩn hoặc hiện -->
+
+                      <form
+                        action="/admin/danh-muc/<%= category.id %>/trang-thai"
+                        method="POST"
+                        onsubmit="return confirm('Bạn có chắc muốn thay đổi trạng thái danh mục này?')"
+                      >
+
+                        <input
+                          type="hidden"
+                          name="_csrf"
+                          value="<%= csrfToken %>"
+                        >
+
+                        <input
+                          type="hidden"
+                          name="status"
+                          value="<%= Number(category.is_active) === 1 ? 0 : 1 %>"
+                        >
+
+                        <% if (Number(category.is_active) === 1) { %>
+
+                          <button
+                            type="submit"
+                            class="btn btn-outline-danger btn-sm"
+                          >
+                            Ẩn
+                          </button>
+
+                        <% } else { %>
+
+                          <button
+                            type="submit"
+                            class="btn btn-outline-success btn-sm"
+                          >
+                            Hiện
+                          </button>
+
+                        <% } %>
+
+                      </form>
+
+                    </div>
+
+                  </td>
+
+                </tr>
+
+              <% }) %>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<%- include('../../partials/footer') %>

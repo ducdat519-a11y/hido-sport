@@ -1,0 +1,150 @@
+
+<%- include('../partials/header') %>
+
+<main class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4 p-md-5">
+
+          <!-- TIÊU ĐỀ -->
+          <h2 class="fw-bold text-center mb-3">
+            Chỉnh sửa thông tin cá nhân
+          </h2>
+
+          <p class="text-muted text-center mb-4">
+            Cập nhật thông tin tài khoản HIDO Sport
+          </p>
+
+          <!-- THÔNG BÁO LỖI -->
+          <% if (typeof error !== 'undefined' && error) { %>
+            <div class="alert alert-danger" role="alert">
+              <%= error %>
+            </div>
+          <% } %>
+
+          <!-- THÔNG BÁO THÀNH CÔNG -->
+          <% if (typeof success !== 'undefined' && success) { %>
+            <div class="alert alert-success" role="alert">
+              <%= success %>
+            </div>
+          <% } %>
+
+          <!-- FORM CHỈNH SỬA -->
+          <form
+            action="/chinh-sua-tai-khoan"
+            method="POST"
+          >
+
+            <!-- CSRF TOKEN -->
+            <input
+              type="hidden"
+              name="_csrf"
+              value="<%= csrfToken %>"
+            >
+
+            <!-- HỌ VÀ TÊN -->
+            <div class="mb-3">
+              <label for="fullName" class="form-label">
+                Họ và tên
+              </label>
+
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                class="form-control"
+                value="<%= profile.full_name ?? '' %>"
+                minlength="2"
+                maxlength="100"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <!-- EMAIL: KHÔNG CHO CHỈNH SỬA -->
+            <div class="mb-3">
+              <label for="email" class="form-label">
+                Email
+              </label>
+
+              <input
+                type="email"
+                id="email"
+                class="form-control bg-light"
+                value="<%= profile.email ?? '' %>"
+                readonly
+              >
+
+              <small class="text-muted">
+                Email đã được xác minh,
+                không thể thay đổi trực tiếp.
+              </small>
+            </div>
+
+            <!-- SỐ ĐIỆN THOẠI -->
+            <div class="mb-3">
+              <label for="phone" class="form-label">
+                Số điện thoại
+              </label>
+
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                class="form-control"
+                value="<%= profile.phone ?? '' %>"
+                placeholder="Nhập số điện thoại"
+                maxlength="20"
+                autocomplete="tel"
+              >
+            </div>
+
+            <!-- ĐỊA CHỈ LIÊN HỆ -->
+            <div class="mb-4">
+              <label for="address" class="form-label">
+                Địa chỉ liên hệ
+              </label>
+
+              <textarea
+                id="address"
+                name="address"
+                class="form-control"
+                rows="3"
+                maxlength="255"
+                placeholder="Nhập địa chỉ liên hệ"
+                autocomplete="street-address"
+              ><%= profile.address ?? '' %></textarea>
+            </div>
+
+            <!-- NÚT LƯU -->
+            <div class="d-grid">
+              <button
+                type="submit"
+                class="btn btn-dark"
+              >
+                Lưu thay đổi
+              </button>
+            </div>
+
+          </form>
+
+          <!-- QUAY LẠI TRANG TÀI KHOẢN -->
+          <div class="text-center mt-4">
+            <a
+              href="/tai-khoan"
+              class="text-decoration-none"
+            >
+              Quay lại tài khoản của tôi
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
